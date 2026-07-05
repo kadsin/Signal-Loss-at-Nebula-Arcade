@@ -114,3 +114,7 @@ func (q *Queue) Commit(partitionKey uint8, offset int64) error {
 	q.committedByPartition[partitionKey] = offset
 	return nil
 }
+
+func (q *Queue) PartitionCount() uint8 {
+	return q.partitionCount
+}

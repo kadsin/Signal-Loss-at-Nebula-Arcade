@@ -47,3 +47,8 @@ func Test_Queue_CommitValidation(t *testing.T) {
 	err = q.Commit(0, 0)
 	require.NoError(t, err)
 }
+
+func Test_Queue_PartitionCount(t *testing.T) {
+	q := queue.New(3)
+	require.Equal(t, uint8(3), q.PartitionCount())
+}
